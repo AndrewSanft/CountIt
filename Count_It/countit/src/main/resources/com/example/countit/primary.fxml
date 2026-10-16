@@ -5,14 +5,20 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.PrimaryController">
    <children>
-      <Label alignment="CENTER" layoutX="364.0" layoutY="60.0" prefHeight="133.0" prefWidth="472.0" text="Count It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
+      <ImageView fitHeight="899.0" fitWidth="1200.0" layoutX="3.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../Downloads/Green%20Finance%20Icon%20Border.png" />
+         </image>
+      </ImageView>
+      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Count It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
          <font>
             <Font name="Poor Richard" size="84.0" />
          </font>
@@ -24,20 +30,20 @@
             </DropShadow>
          </effect>
       </Label>
-      <TextField alignment="CENTER" layoutX="453.0" layoutY="303.0" prefHeight="45.0" prefWidth="295.0" promptText="USERNAME">
+      <TextField alignment="CENTER" layoutX="453.0" layoutY="345.0" prefHeight="45.0" prefWidth="295.0" promptText="USERNAME">
          <font>
-            <Font name="Playbill" size="19.0" />
+            <Font name="Malgun Gothic" size="19.0" />
          </font>
       </TextField>
-      <Button layoutX="453.0" layoutY="447.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="136.0" text="LOGIN" />
-      <Button layoutX="612.0" layoutY="447.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="136.0" text="SIGN UP" />
+      <Button layoutX="453.0" layoutY="498.0" mnemonicParsing="false" onAction="#openDashboard" prefHeight="30.0" prefWidth="136.0" text="LOGIN" />
+      <Button layoutX="612.0" layoutY="498.0" mnemonicParsing="false" onAction="#showSignUp" prefHeight="30.0" prefWidth="136.0" text="SIGN UP" />
       <TextField alignment="CENTER" layoutX="103.0" layoutY="660.0" prefHeight="114.0" prefWidth="241.0" text="RAIDS SHADOW LEGENDS">
          <font>
             <Font size="23.0" />
          </font>
       </TextField>
       <TextField alignment="CENTER" layoutX="474.0" layoutY="641.0" prefHeight="133.0" prefWidth="276.0" text="FACTOR MEAL SUPPLY" />
-      <TextField alignment="CENTER" layoutX="836.0" layoutY="641.0" prefHeight="133.0" prefWidth="337.0" text="AG1 SUPPLEMENTS" />
-      <PasswordField alignment="CENTER" layoutX="453.0" layoutY="375.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
+      <TextField alignment="CENTER" layoutX="832.0" layoutY="641.0" prefHeight="133.0" prefWidth="337.0" text="AG1 SUPPLEMENTS" />
+      <PasswordField alignment="CENTER" layoutX="453.0" layoutY="418.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
    </children>
 </AnchorPane>
