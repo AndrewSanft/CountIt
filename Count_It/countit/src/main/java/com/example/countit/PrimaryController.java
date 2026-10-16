@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -46,7 +48,16 @@ public class PrimaryController {
         if (existingUser != null && existingUser.getPassword().equals(password)) {
             setMessage("Login successful!", false);
             try {
-                App.setRoot("secondary");
+                // Load secondary.fxml and get its controller instance
+                FXMLLoader loader = new FXMLLoader(App.class.getResource("secondary.fxml"));
+                Parent root = loader.load();
+
+                // Get SecondaryController and pass the logged-in username
+                SecondaryController secondaryController = loader.getController();
+                secondaryController.setLoggedInUser(existingUser.getUsername());
+
+                // Change scene root
+                App.getScene().setRoot(root);
             } catch (IOException e) {
                 e.printStackTrace();
             }
