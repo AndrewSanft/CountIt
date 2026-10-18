@@ -13,23 +13,39 @@
 =======
 <AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.PrimaryController">
    <children>
+<<<<<<< Updated upstream
       <Label alignment="CENTER" layoutX="364.0" layoutY="60.0" prefHeight="133.0" prefWidth="472.0" text="Count It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
+=======
+      <ImageView fitHeight="800.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@Green%20Finance%20Icon%20Border.png" />
+         </image>
+      </ImageView>
+      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Count It!" textAlignment="CENTER" textFill="#2f9e0e">
+>>>>>>> Stashed changes
          <font>
             <Font name="Poor Richard" size="84.0" />
          </font>
          <effect>
             <DropShadow blurType="GAUSSIAN" height="132.38" radius="47.25" width="58.62">
                <color>
-                  <Color red="0.2097993791103363" green="1.0" blue="0.032407406717538834" />
+                  <Color red="0.21" green="1.0" blue="0.03" />
                </color>
             </DropShadow>
          </effect>
       </Label>
+<<<<<<< Updated upstream
       <TextField fx:id="usernameField" alignment="CENTER" layoutX="453.0" layoutY="303.0" prefHeight="45.0" prefWidth="295.0" promptText="USERNAME" text="Username">
+=======
+      
+      <!-- User Inputs -->
+      <TextField fx:id="usernameField" alignment="CENTER" layoutX="453.0" layoutY="345.0" prefHeight="45.0" prefWidth="295.0" promptText="USERNAME">
+>>>>>>> Stashed changes
          <font>
             <Font name="Playbill" size="19.0" />
          </font>
       </TextField>
+<<<<<<< Updated upstream
       <Button fx:id="handleLogin" layoutX="453.0" layoutY="447.0" mnemonicParsing="false" onAction="#handleLogin" prefHeight="30.0" prefWidth="136.0" text="LOGIN" />
       <Button layoutX="612.0" layoutY="447.0" mnemonicParsing="false" onAction="#handleSignUp" prefHeight="30.0" prefWidth="136.0" text="SIGN UP" />
       <TextField alignment="CENTER" layoutX="103.0" layoutY="660.0" prefHeight="114.0" prefWidth="241.0" text="RAIDS SHADOW LEGENDS">
@@ -47,3 +63,15 @@
    </padding>
 </VBox>
  
+=======
+      <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="453.0" layoutY="418.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
+      
+      <!-- Error Label -->
+      <Label fx:id="errorLabel" alignment="CENTER" layoutX="453.0" layoutY="468.0" prefWidth="295.0" textFill="RED" />
+
+      <!-- Action Buttons -->
+      <Button layoutX="453.0" layoutY="498.0" mnemonicParsing="false" onAction="#openDashboard" prefHeight="30.0" prefWidth="136.0" text="LOGIN" />
+      <Button layoutX="612.0" layoutY="498.0" mnemonicParsing="false" onAction="#registerAndLogin" prefHeight="30.0" prefWidth="136.0" text="SIGN UP" />
+   </children>
+</AnchorPane>
+>>>>>>> Stashed changes
