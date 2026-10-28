@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.CreditScoreController">
+   <children>
+      <!-- Background Image -->
+      <ImageView fitHeight="899.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/background.png" />
+         </image>
+      </ImageView>
+
+      <!-- Navigation / Header -->
+      <Button layoutX="90.0" layoutY="30.0" mnemonicParsing="false" onAction="#goHome" text="Home">
+         <font>
+            <Font name="Malgun Gothic" size="16.0" />
+         </font>
+      </Button>
+
+      <Label alignment="CENTER" layoutX="430.0" layoutY="20.0" text="Credit Score" textAlignment="CENTER" textFill="#2f9e0e">
+         <font>
+            <Font name="Poor Richard" size="50.0" />
+         </font>
+         <effect>
+            <DropShadow blurType="GAUSSIAN" height="100.0" radius="35.0" width="50.0">
+               <color>
+                  <Color red="0.2097993791103363" green="1.0" blue="0.032407406717538834" />
+               </color>
+            </DropShadow>
+         </effect>
+      </Label>
+
+      <!-- Main Content Container matching Dashboard bounds -->
+      <HBox layoutX="40.0" layoutY="100.0" spacing="30" prefWidth="1120.0" prefHeight="660.0">
+         <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+         </padding>
+
+         <!-- LEFT: the five factors -->
+         <VBox spacing="10" prefWidth="550.0"
+               style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-padding: 20; -fx-background-radius: 10;">
+
+            <Label text="Your credit information"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Label text="1. Payment history (35%)" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="15" vgap="5">
+                <Label text="Payments made on time (%)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="onTimeField" promptText="e.g. 96" prefWidth="120"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="2. Amounts owed (30%)" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="15" vgap="5">
+                <Label text="Total credit card balances ($)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="balanceField" promptText="e.g. 1500" prefWidth="120"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Total credit limits ($)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="limitField" promptText="e.g. 10000" prefWidth="120"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="3. Length of credit history (15%)" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="15" vgap="5">
+                <Label text="Age of your credit history (years)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="historyField" promptText="e.g. 6" prefWidth="120"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="4. New credit (10%)" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="15" vgap="5">
+                <Label text="New accounts/inquiries, last 12 months" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="inquiriesField" promptText="e.g. 1" prefWidth="120"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="5. Credit mix (10%) - check account types"
+                   style="-fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <CheckBox fx:id="cardCheck" text="Card"/>
+                <CheckBox fx:id="autoCheck" text="Auto"/>
+                <CheckBox fx:id="mortgageCheck" text="Mortgage"/>
+                <CheckBox fx:id="studentCheck" text="Student"/>
+                <CheckBox fx:id="personalCheck" text="Personal"/>
+            </HBox>
+
+            <Button text="CALCULATE" onAction="#calculateScore" prefWidth="500.0"
+                    style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #2f9e0e; -fx-text-fill: white;"/>
+
+            <Label fx:id="errorLabel" visible="false" wrapText="true"
+                   style="-fx-text-fill: #d9534f; -fx-font-size: 12px;"/>
+         </VBox>
+
+         <!-- RIGHT: meter and results -->
+         <VBox spacing="10" alignment="TOP_CENTER" prefWidth="510.0"
+               style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-padding: 20; -fx-background-radius: 10;">
+
+            <Label text="Your estimated score"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Pane fx:id="meterPane" prefWidth="460" prefHeight="200"
+                  minWidth="460" minHeight="200" maxWidth="460" maxHeight="200"/>
+
+            <Label fx:id="scoreLabel" text="---"
+                   style="-fx-font-size: 42px; -fx-font-weight: bold;"/>
+            <Label fx:id="ratingLabel" text="Enter your info"
+                   style="-fx-font-size: 16px; -fx-text-fill: #777777;"/>
+
+            <GridPane hgap="20" vgap="4" alignment="CENTER">
+                <Label text="Payment history" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="paymentResult" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Amounts owed" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="owedResult" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Length of history" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lengthResult" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="New credit" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="newResult" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Credit mix" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="mixResult" text="-" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Estimate only. Not your official FICO or VantageScore."
+                   wrapText="true" style="-fx-text-fill: #888888; -fx-font-size: 11px;"/>
+         </VBox>
+      </HBox>
+   </children>
+</AnchorPane>

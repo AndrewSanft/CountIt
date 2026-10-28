@@ -1,0 +1,10 @@
+classpath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-controls/21.0.1/javafx-controls-21.0.1.jar	306:1697565369000
+classpath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-graphics/21.0.1/javafx-graphics-21.0.1.jar	306:1697565424000
+classpath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-base/21.0.1/javafx-base-21.0.1.jar	302:1697565344000
+classpath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-fxml/21.0.1/javafx-fxml-21.0.1.jar	302:1697565403000
+modulepath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-controls/21.0.1/javafx-controls-21.0.1-mac-aarch64.jar	2585130:1697565396000
+modulepath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-graphics/21.0.1/javafx-graphics-21.0.1-mac-aarch64.jar	4833861:1697565456000
+modulepath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-base/21.0.1/javafx-base-21.0.1-mac-aarch64.jar	754326:1697565354000
+modulepath:/Users/andrewsanft/.m2/repository/org/openjfx/javafx-fxml/21.0.1/javafx-fxml-21.0.1-mac-aarch64.jar	130175:1697565415000
+modulepath:/Users/andrewsanft/.m2/repository/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar	13501708:1706671925000
+modulepath:/Users/andrewsanft/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar	41125:1644327230000
