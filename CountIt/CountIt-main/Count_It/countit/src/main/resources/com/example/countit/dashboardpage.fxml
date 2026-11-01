@@ -35,7 +35,7 @@
       <Button layoutX="639.0" layoutY="562.0" mnemonicParsing="false" onAction="#openUserSettings" prefHeight="49.0" prefWidth="298.0" text="User Settings" />
       <Button layoutX="251.0" layoutY="434.0" mnemonicParsing="false" onAction="#openLoans" prefHeight="49.0" prefWidth="298.0" text="Loans" />
       <Button layoutX="251.0" layoutY="499.0" mnemonicParsing="false" onAction="#openExpenditure" prefHeight="49.0" prefWidth="298.0" text="Expenditure" />
-      <Button layoutX="251.0" layoutY="562.0" mnemonicParsing="false" onAction="#openPremium" prefHeight="49.0" prefWidth="298.0" text="All Together" />
+      <Button layoutX="251.0" layoutY="562.0" mnemonicParsing="false" onAction="#openPremium" prefHeight="49.0" prefWidth="298.0" text="Buy Premium" />
       <Button layoutX="90.0" layoutY="43.0" mnemonicParsing="false" onAction="#logOut" text="Log out">
          <font>
             <Font name="Malgun Gothic" size="16.0" />
