@@ -12,7 +12,7 @@ public class LoansController {
     @FXML private TextField nameField;
     @FXML private TextField removalField;
 
-    @FXML private StackedBarChart loansBarGraph;
+    @FXML private StackedBarChart<String, Number> loansBarGraph;
 
     @FXML
     public void initialize() {
@@ -32,8 +32,8 @@ public class LoansController {
                 series.setName(item.getLoanName());
                 double curLoanAmount = item.getLoanAmount();
                 double nextPaymentDue = curLoanAmount * item.getLoanRate();
-                series.getData().add(new XYChart.Data<>("Placeholder", curLoanAmount));
-                series.getData().add(new XYChart.Data<>("Placeholder", nextPaymentDue));
+                series.getData().add(new XYChart.Data<>("Placeholder1", curLoanAmount));
+                series.getData().add(new XYChart.Data<>("Placeholder2", nextPaymentDue));
 
                 loansBarGraph.getData().add(series);
             }
@@ -61,7 +61,7 @@ public class LoansController {
         user.addLoan(newLoanAmount, newLoanRate, newLoanName);
         loadChart(user);
     }
-    
+
     @FXML
     public void removeLoanPressed() {
         String loanNameToRemove = removalField.getText().trim();
