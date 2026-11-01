@@ -14,6 +14,7 @@ public class LoansController {
 
     @FXML private StackedBarChart loansBarGraph;
 
+    @FXML
     public void initialize() {
         User user = User.getCurrentUser();
         if (user == null) {
@@ -21,6 +22,8 @@ public class LoansController {
         }
         loadChart(user);
     }
+
+    @FXML
     public void loadChart(User user) {
         loansBarGraph.getData().clear();
         if (!user.loanList.isEmpty()) {
@@ -36,6 +39,7 @@ public class LoansController {
             }
         }
     }
+
     @FXML
     public void addLoanPressed() {
         String newLoanAmountSTR = amountField.getText().trim();
@@ -57,6 +61,7 @@ public class LoansController {
         user.addLoan(newLoanAmount, newLoanRate, newLoanName);
         loadChart(user);
     }
+    
     @FXML
     public void removeLoanPressed() {
         String loanNameToRemove = removalField.getText().trim();
