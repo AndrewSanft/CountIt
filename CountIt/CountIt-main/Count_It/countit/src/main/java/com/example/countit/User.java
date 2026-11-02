@@ -35,13 +35,22 @@ public class User {
     public ArrayList<Loan> loanList = new ArrayList<>(); //needs ArrayList dependency (may need to be private???)
 
     public void addLoan(double loanAmount, float rate, String name) {
+        boolean nameCheck = false;
+        for (int i = 0; i < loanList.size(); i++) { // should prevent empty names or used names from being added
+            if (loanList.get(i).getLoanName().equals("") || loanList.get(i).getLoanName().equals(name)) {
+                nameCheck = true;
+            }
+        }
+        if (!nameCheck) {
         loanList.add(new Loan(loanAmount, rate, name));
+        }
     }
     public void removeLoan(String nameToRemove) {
-        for (int i = 0; i < (loanList.size()-1); i++) {
+        for (int i = 0; i < loanList.size(); i++) {
             Loan currentLoan = loanList.get(i);
-            if (currentLoan.getLoanName() == nameToRemove) {
+            if (currentLoan.getLoanName().equals(nameToRemove)) {
                 loanList.remove(i);
+                i--;
             }
         }
     }

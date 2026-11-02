@@ -16,6 +16,7 @@ public class LoansController {
 
     @FXML
     public void initialize() {
+        loansBarGraph.setAnimated(false); //hopefully fixes name loading issue
         User user = User.getCurrentUser();
         if (user == null) {
             return;
@@ -27,16 +28,19 @@ public class LoansController {
     public void loadChart(User user) {
         loansBarGraph.getData().clear();
         if (!user.loanList.isEmpty()) {
+            XYChart.Series<String, Number> amountBar = new XYChart.Series<>();
+            amountBar.setName("Current Loan Amount");
+            XYChart.Series<String, Number> paymentDueBar = new XYChart.Series<>();
+            paymentDueBar.setName("Next Payment Due");
+
             for (User.Loan item : user.loanList) {
-                XYChart.Series<String, Number> series = new XYChart.Series<>();
-                series.setName(item.getLoanName());
+                String loanName = item.getLoanName();
                 double curLoanAmount = item.getLoanAmount();
                 double nextPaymentDue = curLoanAmount * item.getLoanRate();
-                series.getData().add(new XYChart.Data<>("Placeholder1", curLoanAmount));
-                series.getData().add(new XYChart.Data<>("Placeholder2", nextPaymentDue));
-
-                loansBarGraph.getData().add(series);
+                amountBar.getData().add(new XYChart.Data<>(loanName, (curLoanAmount-nextPaymentDue)));
+                paymentDueBar.getData().add(new XYChart.Data<>(loanName, nextPaymentDue));
             }
+            loansBarGraph.getData().addAll(paymentDueBar, amountBar);
         }
     }
 
@@ -48,18 +52,14 @@ public class LoansController {
         double newLoanAmount = 0; //default values if user pressed button when empty
         float newLoanRate = 0;
         String newLoanName = "Default";
-        if (!newLoanAmountSTR.isEmpty()) {
-            newLoanAmount = Double.parseDouble(newLoanAmountSTR);
-        }
-        if (!newLoanRateSTR.isEmpty()) {
-            newLoanRate = Float.parseFloat(newLoanRateSTR);
-        }
-        if (!newLoanNameSTR.isEmpty()) {
+        if (!newLoanAmountSTR.isEmpty() && !newLoanRateSTR.isEmpty() && !newLoanNameSTR.isEmpty()) {
+            newLoanAmount = Math.abs(Double.parseDouble(newLoanAmountSTR));
+            newLoanRate = Math.abs(Float.parseFloat(newLoanRateSTR));
             newLoanName = newLoanNameSTR;
+            User user = User.getCurrentUser();
+            user.addLoan(newLoanAmount, newLoanRate, newLoanName);
+            loadChart(user);
         }
-        User user = User.getCurrentUser();
-        user.addLoan(newLoanAmount, newLoanRate, newLoanName);
-        loadChart(user);
     }
 
     @FXML
