@@ -43,6 +43,11 @@ public class HomeController {
     }
 
     @FXML
+    private void openAllTogether() throws IOException {
+        App.setRoot("alltogetherpage");
+    }
+
+    @FXML
     private void openPremium() throws IOException {
         App.setRoot("buypremiumpage");
     }
