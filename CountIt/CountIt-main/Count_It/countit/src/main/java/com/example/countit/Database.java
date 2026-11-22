@@ -3,15 +3,16 @@ package com.example.countit;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Database {
     private final String jdbcUrl;
 
     public Database(String jdbcUrl) { 
         this.jdbcUrl = jdbcUrl; 
+        createNewTables();
     }
 
-    // Connects to your local CountIt database file
     public static Database production() { 
         return new Database("jdbc:sqlite:countit.db"); 
     }
@@ -20,5 +21,46 @@ public class Database {
         Connection c = DriverManager.getConnection(jdbcUrl);
         c.createStatement().execute("PRAGMA foreign_keys = ON");
         return c;
+    }
+
+    private void createNewTables() {
+        try (Connection c = getConnection();
+             Statement stmt = c.createStatement()) {
+            
+            stmt.execute("CREATE TABLE IF NOT EXISTS users (" +
+                         "user_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                         "username TEXT UNIQUE NOT NULL, " +
+                         "password TEXT NOT NULL)");
+
+            stmt.execute("CREATE TABLE IF NOT EXISTS budgets (" +
+                         "user_id INTEGER, " +
+                         "category TEXT, " +
+                         "amount REAL, " +
+                         "PRIMARY KEY (user_id, category))");
+
+            stmt.execute("CREATE TABLE IF NOT EXISTS credit_data (" +
+                         "user_id INTEGER, " +
+                         "field TEXT, " +
+                         "value REAL, " +
+                         "PRIMARY KEY (user_id, field))");
+
+            // Loans table for persistent storage
+            stmt.execute("CREATE TABLE IF NOT EXISTS loans (" +
+                         "loan_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                         "user_id INTEGER, " +
+                         "loan_name TEXT, " +
+                         "loan_amount REAL, " +
+                         "loan_rate REAL)");
+
+            stmt.execute("CREATE TABLE IF NOT EXISTS subscriptions (" +
+                         "subscription_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                         "user_id INTEGER, " +
+                         "subscription_name TEXT, " +
+                         "subscription_amount REAL)");
+
+            System.out.println("Database initialized successfully.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

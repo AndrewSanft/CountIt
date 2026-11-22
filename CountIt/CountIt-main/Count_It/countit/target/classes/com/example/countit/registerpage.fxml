@@ -18,7 +18,7 @@
             <Image url="@images/background.png" />
          </image>
       </ImageView>
-      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Register It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
+      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Create It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
          <font>
             <Font name="Poor Richard" size="84.0" />
          </font>
@@ -35,9 +35,11 @@
             <Font name="Malgun Gothic" size="19.0" />
          </font>
       </TextField>
-      <Button layoutX="533.0" layoutY="502.0" mnemonicParsing="false" onAction="#registerUser" prefHeight="30.0" prefWidth="136.0" text="REGISTER" />
+      <Button layoutX="532.0" layoutY="581.0" mnemonicParsing="false" onAction="#registerUser" prefHeight="30.0" prefWidth="136.0" text="REGISTER" />
       <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="453.0" layoutY="418.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
       <Label layoutX="460.0" layoutY="572.0" text="Password can only contain letters, numbers and ! * ? #" textFill="RED" visible="false" />
       <Button layoutX="109.0" layoutY="74.0" mnemonicParsing="false" onAction="#backToLogin" prefHeight="30.0" prefWidth="80.0" text="Return" />
+      <PasswordField fx:id="passwordField1" alignment="CENTER" layoutX="453.0" layoutY="519.0" prefHeight="45.0" prefWidth="295.0" promptText="Security Answer" />
+      <Label alignment="CENTER" layoutX="399.0" layoutY="485.0" prefHeight="17.0" prefWidth="402.0" text="Security Question: What was the make and model of yout first car?" />
    </children>
 </AnchorPane>

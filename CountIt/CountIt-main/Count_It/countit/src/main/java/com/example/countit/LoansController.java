@@ -1,6 +1,7 @@
 package com.example.countit;
 
 import java.io.IOException;
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
@@ -16,7 +17,7 @@ public class LoansController {
 
     @FXML
     public void initialize() {
-        loansBarGraph.setAnimated(false); //hopefully fixes name loading issue
+        loansBarGraph.setAnimated(false);
         User user = User.getCurrentUser();
         if (user == null) {
             return;
@@ -27,19 +28,38 @@ public class LoansController {
     @FXML
     public void loadChart(User user) {
         loansBarGraph.getData().clear();
-        if (!user.loanList.isEmpty()) {
+        List<User.Loan> loanList = user.getLoans();
+        if (!loanList.isEmpty()) {
             XYChart.Series<String, Number> amountBar = new XYChart.Series<>();
-            amountBar.setName("Current Loan Amount");
+            amountBar.setName("Remaining Balance");
             XYChart.Series<String, Number> paymentDueBar = new XYChart.Series<>();
             paymentDueBar.setName("Next Payment Due");
 
-            for (User.Loan item : user.loanList) {
+            for (User.Loan item : loanList) {
                 String loanName = item.getLoanName();
-                double curLoanAmount = item.getLoanAmount();
-                double nextPaymentDue = curLoanAmount * item.getLoanRate();
-                amountBar.getData().add(new XYChart.Data<>(loanName, (curLoanAmount-nextPaymentDue)));
+                double totalLoanAmount = item.getLoanAmount();
+                double rate = item.getLoanRate();
+
+                // Calculate next payment due (if rate is entered as percentage like 5 for 5%, divide by 100, or use directly if decimal)
+                // Assuming rate is stored as a decimal (e.g., 0.2 for 20% or similar)
+                double nextPaymentDue = totalLoanAmount * rate;
+                
+                // Fallback check: if rate was entered as a whole percentage (e.g., 20 instead of 0.2), handle it
+                if (rate > 1.0 && rate <= 100.0) {
+                    nextPaymentDue = totalLoanAmount * (rate / 100.0);
+                }
+
+                if (nextPaymentDue > totalLoanAmount) {
+                    nextPaymentDue = totalLoanAmount;
+                }
+
+                double remainingBalance = totalLoanAmount - nextPaymentDue;
+
+                amountBar.getData().add(new XYChart.Data<>(loanName, remainingBalance));
                 paymentDueBar.getData().add(new XYChart.Data<>(loanName, nextPaymentDue));
             }
+            
+            // Add paymentDueBar first (bottom stack), then amountBar on top
             loansBarGraph.getData().addAll(paymentDueBar, amountBar);
         }
     }
@@ -49,28 +69,43 @@ public class LoansController {
         String newLoanAmountSTR = amountField.getText().trim();
         String newLoanRateSTR = rateField.getText().trim();
         String newLoanNameSTR = nameField.getText().trim();
-        double newLoanAmount = 0; //default values if user pressed button when empty
+        double newLoanAmount = 0;
         float newLoanRate = 0;
         String newLoanName = "Default";
+        
         if (!newLoanAmountSTR.isEmpty() && !newLoanRateSTR.isEmpty() && !newLoanNameSTR.isEmpty()) {
-            newLoanAmount = Math.abs(Double.parseDouble(newLoanAmountSTR));
-            newLoanRate = Math.abs(Float.parseFloat(newLoanRateSTR));
-            newLoanName = newLoanNameSTR;
-            User user = User.getCurrentUser();
-            user.addLoan(newLoanAmount, newLoanRate, newLoanName);
-            loadChart(user);
+            try {
+                newLoanAmount = Math.abs(Double.parseDouble(newLoanAmountSTR));
+                newLoanRate = Math.abs(Float.parseFloat(newLoanRateSTR));
+                newLoanName = newLoanNameSTR;
+                User user = User.getCurrentUser();
+                if (user != null) {
+                    user.addLoan(newLoanAmount, newLoanRate, newLoanName);
+                    loadChart(user);
+                    
+                    amountField.clear();
+                    rateField.clear();
+                    nameField.clear();
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number format for loan inputs.");
+            }
         }
     }
 
     @FXML
     public void removeLoanPressed() {
         String loanNameToRemove = removalField.getText().trim();
-        User user = User.getCurrentUser();
-        user.removeLoan(loanNameToRemove);
-        loadChart(user);
+        if (!loanNameToRemove.isEmpty()) {
+            User user = User.getCurrentUser();
+            if (user != null) {
+                user.removeLoan(loanNameToRemove);
+                loadChart(user);
+                removalField.clear();
+            }
+        }
     }
     
-    // Return to dashboard (copied from budgetcontroller)
     @FXML
     private void goHome() throws IOException {
         App.setRoot("dashboardpage");

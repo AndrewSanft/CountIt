@@ -1,6 +1,8 @@
 package com.example.countit;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class DatabaseInitializer {
     public static void initialize(Database database) throws SQLException {
@@ -37,6 +39,18 @@ public class DatabaseInitializer {
                     FOREIGN KEY(user_id) REFERENCES users(user_id)
                 )
             """);
+              st.execute("""
+                CREATE TABLE IF NOT EXISTS investments (
+                    investment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    shares REAL NOT NULL,
+                    price REAL NOT NULL,
+                    invested REAL NOT NULL,
+                    FOREIGN KEY(user_id) REFERENCES users(user_id)
+                )
+            """);
+
         }
     }
 }

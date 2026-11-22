@@ -114,7 +114,7 @@ public class BudgetController {
         String text = field.getText().trim();
 
         if (text.isEmpty()) {
-            return 0;
+           return 0;
         }
 
         double amount = Double.parseDouble(text);

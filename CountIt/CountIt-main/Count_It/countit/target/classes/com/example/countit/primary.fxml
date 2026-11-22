@@ -36,8 +36,9 @@
          </font>
       </TextField>
       <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="453.0" layoutY="418.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
-      <Button layoutX="453.0" layoutY="498.0" mnemonicParsing="false" onAction="#openDashboard" prefHeight="30.0" prefWidth="136.0" text="LOGIN" />
-      <Button layoutX="612.0" layoutY="498.0" mnemonicParsing="false" onAction="#showSignUp" prefHeight="30.0" prefWidth="136.0" text="SIGN UP" />
+      <Button layoutX="456.0" layoutY="493.0" mnemonicParsing="false" onAction="#openDashboard" prefHeight="30.0" prefWidth="295.0" text="LOGIN" />
+      <Button layoutX="455.0" layoutY="540.0" mnemonicParsing="false" onAction="#showSignUp" prefHeight="30.0" prefWidth="295.0" text="SIGN UP" />
       <Label fx:id="errorLabel" alignment="CENTER" layoutX="210.0" layoutY="577.0" prefHeight="22.0" prefWidth="758.0" visible="false" />
+      <Button layoutX="536.0" layoutY="584.0" mnemonicParsing="false" onAction="#switchToForgot" prefHeight="30.0" prefWidth="136.0" text="FORGOT LOGIN" />
    </children>
 </AnchorPane>

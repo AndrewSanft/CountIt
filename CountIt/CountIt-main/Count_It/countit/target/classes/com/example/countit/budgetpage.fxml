@@ -13,14 +13,9 @@
 
 <AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.BudgetController">
    <children>
-      <ImageView fitHeight="899.0" fitWidth="1200.0" layoutX="13.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="899.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../Downloads/Green%20Finance%20Icon%20Border.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="899.0" fitWidth="1200.0" layoutX="3.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../../../../../../../Downloads/Green%20Finance%20Icon%20Border.png" />
+            <Image url="@images/background.png" />
          </image>
       </ImageView>
       <Button layoutX="77.0" layoutY="50.0" mnemonicParsing="false" onAction="#goHome" text="Back to Dashboard" />
@@ -30,7 +25,7 @@
       <TextField fx:id="transportField" layoutX="212.0" layoutY="431.0" prefHeight="31.0" prefWidth="157.0" promptText="Transportation" />
       <TextField fx:id="entertainmentField" layoutX="212.0" layoutY="480.0" prefHeight="31.0" prefWidth="157.0" promptText="Entertainment" />
       <TextField fx:id="savingsField" layoutX="212.0" layoutY="531.0" prefHeight="31.0" prefWidth="157.0" promptText="Savings" />
-      <Button layoutX="256.0" layoutY="577.0" mnemonicParsing="false" onAction="#updateBudget" prefHeight="31.0" prefWidth="70.0" text="UPDATE" />
+      <Button layoutX="256.0" layoutY="577.0" mnemonicParsing="false" onAction="#updateBudget" prefHeight="31.0" prefWidth="70.0" text="Display" />
       <Label alignment="CENTER" layoutX="377.0" layoutY="144.0" prefHeight="133.0" prefWidth="472.0" text="Budge It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
          <font>
             <Font name="Poor Richard" size="84.0" />
