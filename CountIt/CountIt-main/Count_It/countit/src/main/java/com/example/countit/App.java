@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException; // Added for database exception handling
 
 /**
  * JavaFX App
@@ -15,23 +16,30 @@ public class App extends Application {
 
     private static Scene scene;
 
-    
-@Override
-public void start(Stage stage) throws IOException {
-    scene = new Scene(loadFXML("primary"), 1200, 800);
+    @Override
+    public void start(Stage stage) throws IOException {
+        // Initialize the database and create tables on startup[cite: 2, 3]
+        try {
+            Database db = Database.production(); //
+            DatabaseInitializer.initialize(db);  //
+            System.out.println("Database initialized successfully.");
+        } catch (SQLException e) {
+            System.err.println("Failed to initialize database: " + e.getMessage());
+        }
 
-    stage.setTitle("CountIt");
-    stage.setScene(scene);
+        scene = new Scene(loadFXML("primary"), 1200, 800);
 
-    stage.setMinWidth(1200);
-    stage.setMinHeight(800);
+        stage.setTitle("CountIt");
+        stage.setScene(scene);
 
-    stage.setResizable(false);
+        stage.setMinWidth(1200);
+        stage.setMinHeight(800);
 
-    stage.centerOnScreen();
-    stage.show();
-}
+        stage.setResizable(false);
 
+        stage.centerOnScreen();
+        stage.show();
+    }
 
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
@@ -45,5 +53,4 @@ public void start(Stage stage) throws IOException {
     public static void main(String[] args) {
         launch();
     }
-
 }
