@@ -2,10 +2,11 @@
 package com.example.countit;
 
 import java.io.IOException;
+
 import javafx.fxml.FXML;
 import javafx.scene.chart.PieChart;
-import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 public class BudgetController {
 
@@ -114,7 +115,7 @@ public class BudgetController {
         String text = field.getText().trim();
 
         if (text.isEmpty()) {
-           return 0;
+            return 0;
         }
 
         double amount = Double.parseDouble(text);
@@ -141,3 +142,4 @@ public class BudgetController {
         App.setRoot("dashboardpage");
     }
 }
+

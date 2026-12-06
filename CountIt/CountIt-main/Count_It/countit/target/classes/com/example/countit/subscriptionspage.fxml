@@ -46,5 +46,6 @@
       </StackedBarChart>
       <TextField fx:id="removalField" layoutX="245.0" layoutY="461.0" promptText="Subscription to remove" />
       <Button layoutX="289.0" layoutY="487.0" mnemonicParsing="false" onAction="#removeSubscriptionPressed" text="Remove" />
+      <Label fx:id="errorLabel" layoutX="221.0" layoutY="526.0" textFill="RED" />
    </children>
 </AnchorPane>

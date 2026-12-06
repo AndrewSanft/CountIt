@@ -37,9 +37,9 @@
       </TextField>
       <Button layoutX="532.0" layoutY="581.0" mnemonicParsing="false" onAction="#registerUser" prefHeight="30.0" prefWidth="136.0" text="REGISTER" />
       <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="453.0" layoutY="418.0" prefHeight="45.0" prefWidth="295.0" promptText="PASSWORD" />
-      <Label layoutX="460.0" layoutY="572.0" text="Password can only contain letters, numbers and ! * ? #" textFill="RED" visible="false" />
+      <Label fx:id="errorLabel" alignment="CENTER" layoutX="340.0" layoutY="625.0" prefHeight="25.0" prefWidth="520.0" text="Password can only contain letters, numbers and ! * ? #" textFill="RED" visible="false" />
       <Button layoutX="109.0" layoutY="74.0" mnemonicParsing="false" onAction="#backToLogin" prefHeight="30.0" prefWidth="80.0" text="Return" />
       <PasswordField fx:id="passwordField1" alignment="CENTER" layoutX="453.0" layoutY="519.0" prefHeight="45.0" prefWidth="295.0" promptText="Security Answer" />
-      <Label alignment="CENTER" layoutX="399.0" layoutY="485.0" prefHeight="17.0" prefWidth="402.0" text="Security Question: What was the make and model of yout first car?" />
+      <Label alignment="CENTER" layoutX="399.0" layoutY="485.0" prefHeight="17.0" prefWidth="402.0" text="Security Question: What was the make and model of your first car?" />
    </children>
 </AnchorPane>

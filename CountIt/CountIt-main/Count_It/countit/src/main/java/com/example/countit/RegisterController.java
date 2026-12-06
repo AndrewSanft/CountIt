@@ -1,4 +1,3 @@
-
 package com.example.countit;
 
 import java.io.IOException;
@@ -16,22 +15,39 @@ public class RegisterController {
     private PasswordField passwordField;
 
     @FXML
+    private PasswordField passwordField1;
+
+    @FXML
     private Label errorLabel;
 
     @FXML
     private void registerUser() throws IOException {
+        String username = usernameField != null ? usernameField.getText().trim() : "";
+        String password = passwordField != null ? passwordField.getText() : "";
+        String securityAnswer = passwordField1 != null ? passwordField1.getText().trim() : "";
 
-        String username = usernameField.getText();
-        String password = passwordField.getText();
+        if (username.isEmpty() || password.isEmpty() || securityAnswer.isEmpty()) {
+            if (errorLabel != null) {
+                errorLabel.setText("Username, password, and security answer are required!");
+                errorLabel.setVisible(true);
+            }
+            return;
+        }
 
-        if (User.registerUser(username, password)) {
+        if (!password.matches("[A-Za-z0-9!*?#]+")) {
+            if (errorLabel != null) {
+                errorLabel.setText("Password can only contain letters, numbers and ! * ? #");
+                errorLabel.setVisible(true);
+            }
+            return;
+        }
 
+        if (User.registerUser(username, password, securityAnswer)) {
             System.out.println("Account created: " + username);
             App.setRoot("primary");
-
         } else {
             if (errorLabel != null) {
-                errorLabel.setText("Username taken or fields are empty!");
+                errorLabel.setText("Username taken or invalid fields!");
                 errorLabel.setVisible(true);
             }
         }

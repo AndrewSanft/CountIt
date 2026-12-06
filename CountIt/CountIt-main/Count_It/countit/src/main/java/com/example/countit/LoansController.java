@@ -5,6 +5,7 @@ import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 public class LoansController {
@@ -14,6 +15,7 @@ public class LoansController {
     @FXML private TextField removalField;
 
     @FXML private StackedBarChart<String, Number> loansBarGraph;
+    @FXML private Label errorLabel;
 
     @FXML
     public void initialize() {
@@ -27,6 +29,8 @@ public class LoansController {
 
     @FXML
     public void loadChart(User user) {
+        showError("");
+
         loansBarGraph.getData().clear();
         List<User.Loan> loanList = user.getLoans();
         if (!loanList.isEmpty()) {
@@ -89,7 +93,10 @@ public class LoansController {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Invalid number format for loan inputs.");
+                showError("Please enter valid, non-negative numbers for amount and rate.");
             }
+        } else {
+            showError("Please fill in all loan details.");
         }
     }
 
@@ -103,6 +110,15 @@ public class LoansController {
                 loadChart(user);
                 removalField.clear();
             }
+        } else {
+            showError("Please enter the name of the loan to remove.");
+        }
+    }
+
+    private void showError(String message) {
+        if (errorLabel != null) {
+            errorLabel.setText(message);
+            errorLabel.setVisible(true);
         }
     }
     

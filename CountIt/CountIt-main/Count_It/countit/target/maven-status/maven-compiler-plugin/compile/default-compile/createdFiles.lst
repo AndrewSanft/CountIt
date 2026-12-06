@@ -1,5 +1,6 @@
 com\example\countit\RegisterController.class
 com\example\countit\Expenditure.class
+com\example\countit\BudgetComparison$Result.class
 com\example\countit\LoansController.class
 com\example\countit\InvestmentsController.class
 com\example\countit\BudgetController.class
@@ -12,10 +13,12 @@ com\example\countit\User$Subscription.class
 com\example\countit\PrimaryController.class
 com\example\countit\forgot.class
 com\example\countit\SubscriptionsController.class
+com\example\countit\AllTogetherController.class
 com\example\countit\PageController.class
 com\example\countit\User$Loan.class
 com\example\countit\DatabaseInitializer.class
 com\example\countit\HomeController.class
+com\example\countit\BudgetComparison.class
 com\example\countit\Database.class
 com\example\countit\Changepass.class
 com\example\countit\CreditScoreController.class

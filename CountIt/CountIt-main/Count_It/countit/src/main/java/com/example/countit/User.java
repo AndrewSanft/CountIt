@@ -15,7 +15,8 @@ public class User {
     private int userId;
     private String username;
     private String password;
-    
+    private String securityAnswer;
+
     public static class Loan {
         private String loanName;
         private double loanAmount;
@@ -46,9 +47,14 @@ public class User {
     }
 
     public User(int userId, String username, String password) {
+        this(userId, username, password, null);
+    }
+
+    public User(int userId, String username, String password, String securityAnswer) {
         this.userId = userId;
         this.username = username;
         this.password = password;
+        this.securityAnswer = securityAnswer;
     }
 
     public User(String username, String password) {
@@ -57,12 +63,19 @@ public class User {
     }
 
     public static boolean registerUser(String username, String password) {
+        return registerUser(username, password, null);
+    }
+
+    public static boolean registerUser(String username, String password, String securityAnswer) {
         if (username == null || username.trim().isEmpty()
                 || password == null || password.trim().isEmpty()) {
             return false;
         }
 
         String name = username.trim();
+        String normalizedAnswer = (securityAnswer != null && !securityAnswer.trim().isEmpty())
+                ? securityAnswer.trim().toLowerCase()
+                : null;
 
         try (Connection conn = DB.getConnection()) {
             try (PreparedStatement check = conn.prepareStatement(
@@ -76,9 +89,10 @@ public class User {
             }
 
             try (PreparedStatement insert = conn.prepareStatement(
-                    "INSERT INTO users (username, password) VALUES (?, ?)")) {
+                    "INSERT INTO users (username, password, security_answer) VALUES (?, ?, ?)")) {
                 insert.setString(1, name);
                 insert.setString(2, password);
+                insert.setString(3, normalizedAnswer);
                 insert.executeUpdate();
             }
             return true;
@@ -96,19 +110,20 @@ public class User {
             return false;
         }
 
-        String sql = "SELECT user_id, username, password FROM users WHERE username = ? COLLATE NOCASE";
+        String sql = "SELECT user_id, username, password, security_answer FROM users WHERE username = ? COLLATE NOCASE";
 
         try (Connection conn = DB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+
             ps.setString(1, username.trim());
-            
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next() && rs.getString("password").equals(password)) {
                     currentUser = new User(
                             rs.getInt("user_id"),
                             rs.getString("username"),
-                            rs.getString("password")
+                            rs.getString("password"),
+                            rs.getString("security_answer")
                     );
                     return true;
                 }
@@ -332,10 +347,10 @@ public class User {
         try (Connection conn = DB.getConnection();
              PreparedStatement ps = conn.prepareStatement(
                      "SELECT amount FROM budgets WHERE user_id = ? AND category = ?")) {
-            
+
             ps.setInt(1, userId);
             ps.setString(2, category);
-            
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getDouble("amount");
@@ -352,7 +367,7 @@ public class User {
         try (Connection conn = DB.getConnection();
              PreparedStatement ps = conn.prepareStatement(
                      "INSERT OR REPLACE INTO credit_data (user_id, field, value) VALUES (?, ?, ?)")) {
-            
+
             ps.setInt(1, userId);
             ps.setString(2, key);
             ps.setDouble(3, value);
@@ -367,10 +382,10 @@ public class User {
         try (Connection conn = DB.getConnection();
              PreparedStatement ps = conn.prepareStatement(
                      "SELECT value FROM credit_data WHERE user_id = ? AND field = ?")) {
-            
+
             ps.setInt(1, userId);
             ps.setString(2, key);
-            
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getDouble("value");
@@ -387,9 +402,9 @@ public class User {
         try (Connection conn = DB.getConnection();
              PreparedStatement ps = conn.prepareStatement(
                      "SELECT 1 FROM credit_data WHERE user_id = ? LIMIT 1")) {
-            
+
             ps.setInt(1, userId);
-            
+
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
@@ -402,4 +417,5 @@ public class User {
 
     public int getUserId() { return userId; }
     public String getUsername() { return username; }
+    public String getSecurityAnswer() { return securityAnswer; }
 }

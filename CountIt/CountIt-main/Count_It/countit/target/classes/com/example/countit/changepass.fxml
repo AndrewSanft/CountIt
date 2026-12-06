@@ -17,7 +17,7 @@
             <Image url="@images/background.png" />
          </image>
       </ImageView>
-      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Forgot Login" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
+      <Label alignment="CENTER" layoutX="353.0" layoutY="155.0" prefHeight="133.0" prefWidth="472.0" text="Forgot Login" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
          <font>
             <Font name="Poor Richard" size="84.0" />
          </font>
@@ -30,17 +30,19 @@
          </effect>
       </Label>
       <Button layoutX="77.0" layoutY="50.0" mnemonicParsing="false" onAction="#goBackToLogin" text="Back to login" />
-      
-      <!-- Status Feedback Label -->
-      <Label fx:id="statusLabel" alignment="CENTER" layoutX="407.0" layoutY="320.0" prefHeight="30.0" prefWidth="365.0" text="" textAlignment="CENTER">
+
+      <Label fx:id="statusLabel" alignment="CENTER" layoutX="330.0" layoutY="300.0" prefHeight="30.0" prefWidth="520.0" text="" textAlignment="CENTER">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
 
-      <TextField fx:id="usernameField" layoutX="407.0" layoutY="374.0" prefHeight="26.0" prefWidth="365.0" promptText="Enter your username" />
-      <Button layoutX="530.0" layoutY="501.0" mnemonicParsing="false" onAction="#handleRetrievePassword" text="Retrieve Password" />
-      <TextField fx:id="usernameField1" layoutX="407.0" layoutY="458.0" prefHeight="26.0" prefWidth="365.0" promptText="Security Answer" />
-      <Label layoutX="417.0" layoutY="426.0" text="Security Question: What is the make and model of your first car?" />
+      <TextField fx:id="usernameField" layoutX="407.0" layoutY="345.0" prefHeight="35.0" prefWidth="365.0" promptText="Enter your username" />
+
+      <Label alignment="CENTER" layoutX="360.0" layoutY="392.0" prefHeight="20.0" prefWidth="460.0" text="Security Question: What was the make and model of your first car?" />
+
+      <TextField fx:id="securityAnswerField" layoutX="407.0" layoutY="420.0" prefHeight="35.0" prefWidth="365.0" promptText="Enter your security answer" />
+
+      <Button layoutX="529.0" layoutY="472.0" mnemonicParsing="false" onAction="#handleRetrievePassword" text="Retrieve Password" />
    </children>
 </AnchorPane>
