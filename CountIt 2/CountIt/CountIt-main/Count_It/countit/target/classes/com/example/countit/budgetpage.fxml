@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="800.0" maxWidth="1200.0"
+            minHeight="800.0" minWidth="1200.0"
+            prefHeight="800.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.countit.BudgetController">
+
+   <children>
+
+      <ImageView fitHeight="899.0" fitWidth="1200.0"
+                 pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/background.jpg" />
+         </image>
+      </ImageView>
+
+      <Button layoutX="77.0" layoutY="50.0"
+              mnemonicParsing="false"
+              onAction="#goHome"
+              text="Back to Dashboard" />
+
+      <PieChart fx:id="budgetPieChart"
+                layoutX="554.0" layoutY="304.0"
+                prefHeight="291.0" prefWidth="382.0"
+                title="BUDGET" />
+
+      <!-- Housing -->
+      <Label layoutX="212.0" layoutY="333.0"
+             prefHeight="31.0" text="Housing"
+             style="-fx-font-size: 16px;" />
+
+      <TextField fx:id="housingField"
+                 layoutX="335.0" layoutY="333.0"
+                 prefHeight="31.0" prefWidth="157.0"
+                 promptText="Housing" />
+
+      <!-- Food -->
+      <Label layoutX="212.0" layoutY="382.0"
+             prefHeight="31.0" text="Food"
+             style="-fx-font-size: 16px;" />
+
+      <TextField fx:id="foodField"
+                 layoutX="335.0" layoutY="382.0"
+                 prefHeight="31.0" prefWidth="157.0"
+                 promptText="Food" />
+
+      <!-- Transportation -->
+      <Label layoutX="212.0" layoutY="431.0"
+             prefHeight="31.0" text="Transportation"
+             style="-fx-font-size: 16px;" />
+
+      <TextField fx:id="transportField"
+                 layoutX="335.0" layoutY="431.0"
+                 prefHeight="31.0" prefWidth="157.0"
+                 promptText="Transportation" />
+
+      <!-- Entertainment -->
+      <Label layoutX="212.0" layoutY="480.0"
+             prefHeight="31.0" text="Entertainment"
+             style="-fx-font-size: 16px;" />
+
+      <TextField fx:id="entertainmentField"
+                 layoutX="335.0" layoutY="480.0"
+                 prefHeight="31.0" prefWidth="157.0"
+                 promptText="Entertainment" />
+
+      <!-- Savings -->
+      <Label layoutX="212.0" layoutY="531.0"
+             prefHeight="31.0" text="Savings"
+             style="-fx-font-size: 16px;" />
+
+      <TextField fx:id="savingsField"
+                 layoutX="335.0" layoutY="531.0"
+                 prefHeight="31.0" prefWidth="157.0"
+                 promptText="Savings" />
+
+      <!-- Display button -->
+      <Button layoutX="378.0" layoutY="577.0"
+              mnemonicParsing="false"
+              onAction="#updateBudget"
+              prefHeight="31.0" prefWidth="70.0"
+              text="Display" />
+
+      <!-- Error message -->
+      <Label fx:id="errorLabel"
+             layoutX="212.0" layoutY="615.0"
+             prefWidth="330.0"
+             textFill="RED"
+             visible="false"
+             wrapText="true" />
+
+      <!-- Page title -->
+      <Label alignment="CENTER"
+             layoutX="377.0" layoutY="144.0"
+             prefHeight="133.0" prefWidth="472.0"
+             text="Budge It!"
+             textAlignment="CENTER"
+             textFill="#2f9e0e"
+             textOverrun="CLIP"
+             wrapText="true">
+
+         <font>
+            <Font name="Poor Richard" size="84.0" />
+         </font>
+
+         <effect>
+            <DropShadow blurType="GAUSSIAN"
+                        height="132.38"
+                        radius="47.25"
+                        width="58.62">
+               <color>
+                  <Color red="0.2097993791103363"
+                         green="1.0"
+                         blue="0.032407406717538834" />
+               </color>
+            </DropShadow>
+         </effect>
+
+      </Label>
+
+   </children>
+</AnchorPane>

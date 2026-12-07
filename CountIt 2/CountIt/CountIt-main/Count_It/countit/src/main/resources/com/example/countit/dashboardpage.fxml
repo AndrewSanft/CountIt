@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.HomeController">
+   <children>
+      <ImageView fitHeight="899.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/background.jpg" />
+         </image>
+      </ImageView>
+      <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Count It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
+         <font>
+            <Font name="Poor Richard" size="84.0" />
+         </font>
+         <effect>
+            <DropShadow blurType="GAUSSIAN" height="132.38" radius="47.25" width="58.62">
+               <color>
+                  <Color red="0.2097993791103363" green="1.0" blue="0.032407406717538834" />
+               </color>
+            </DropShadow>
+         </effect>
+      </Label>
+      <Button layoutX="639.0" layoutY="369.0" mnemonicParsing="false" onAction="#openCreditScore" prefHeight="49.0" prefWidth="298.0" text="Credit Score" />
+      <Button layoutX="251.0" layoutY="369.0" mnemonicParsing="false" onAction="#openBudget" prefHeight="49.0" prefWidth="298.0" text="Budget" />
+      <Button layoutX="639.0" layoutY="434.0" mnemonicParsing="false" onAction="#openInvestments" prefHeight="49.0" prefWidth="298.0" text="Investments" />
+      <Button layoutX="639.0" layoutY="499.0" mnemonicParsing="false" onAction="#openSubscriptions" prefHeight="49.0" prefWidth="298.0" text="Subscriptions" />
+      <Button layoutX="639.0" layoutY="562.0" mnemonicParsing="false" onAction="#openUserSettings" prefHeight="49.0" prefWidth="298.0" text="User Settings" />
+      <Button layoutX="251.0" layoutY="434.0" mnemonicParsing="false" onAction="#openLoans" prefHeight="49.0" prefWidth="298.0" text="Loans" />
+      <Button layoutX="251.0" layoutY="499.0" mnemonicParsing="false" onAction="#openExpenditure" prefHeight="49.0" prefWidth="298.0" text="Expenditure" />
+      <Button layoutX="251.0" layoutY="562.0" mnemonicParsing="false" onAction="#openAllTogether" prefHeight="49.0" prefWidth="298.0" text="All Together" />
+      <Button layoutX="90.0" layoutY="43.0" mnemonicParsing="false" onAction="#logOut" text="Log out">
+         <font>
+            <Font name="Malgun Gothic" size="16.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
