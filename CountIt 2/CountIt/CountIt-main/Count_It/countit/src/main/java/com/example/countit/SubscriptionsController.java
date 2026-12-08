@@ -6,6 +6,7 @@ import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 public class SubscriptionsController {
@@ -14,6 +15,7 @@ public class SubscriptionsController {
     @FXML private TextField removalField;
 
     @FXML private StackedBarChart<String, Number> subscriptionsBarGraph;
+    @FXML private Label errorLabel;
 
     @FXML
     public void initialize() {
@@ -27,6 +29,8 @@ public class SubscriptionsController {
 
     @FXML
     public void loadChart(User user) {
+        showError("");
+
         subscriptionsBarGraph.getData().clear();
         List<User.Subscription> subscriptionList = user.getSubscriptions();
         if (!subscriptionList.isEmpty()) {
@@ -66,7 +70,10 @@ public class SubscriptionsController {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Invalid number format for subscription inputs.");
+                showError("Please enter a valid number for the monthly payment.");
             }
+        } else {
+            showError("Please fill in all subscription details.");
         }
     }
 
@@ -80,6 +87,15 @@ public class SubscriptionsController {
                 loadChart(user);
                 removalField.clear();
             }
+        } else {
+            showError("Please enter the name of the subscription to remove.");
+        }
+    }
+
+    private void showError(String message) {
+        if (errorLabel != null) {
+            errorLabel.setText(message);
+            errorLabel.setVisible(true);
         }
     }
 
