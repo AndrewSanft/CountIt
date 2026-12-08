@@ -15,9 +15,14 @@
 
 <AnchorPane maxHeight="800.0" maxWidth="1200.0" minHeight="800.0" minWidth="1200.0" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.countit.SubscriptionsController">
    <children>
-      <ImageView fitHeight="899.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="800.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images/background.jpg" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="899.0" fitWidth="1200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/background.png" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutX="353.0" layoutY="172.0" prefHeight="133.0" prefWidth="472.0" text="Subscribe It!" textAlignment="CENTER" textFill="#2f9e0e" textOverrun="CLIP" wrapText="true">
@@ -46,5 +51,6 @@
       </StackedBarChart>
       <TextField fx:id="removalField" layoutX="245.0" layoutY="461.0" promptText="Subscription to remove" />
       <Button layoutX="289.0" layoutY="487.0" mnemonicParsing="false" onAction="#removeSubscriptionPressed" text="Remove" />
+      <Label fx:id="errorLabel" layoutX="221.0" layoutY="526.0" textFill="RED" />
    </children>
 </AnchorPane>
